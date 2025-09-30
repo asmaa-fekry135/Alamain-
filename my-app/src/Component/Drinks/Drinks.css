@@ -1,0 +1,53 @@
+.title {
+  color: red;
+  font-weight: bold;
+  position: relative;
+  display: inline-block;
+    animation: fadeInDown 1.5s ease;
+}
+
+.dark-mode-toggle {
+  margin-left: 15px;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.dark-mode {
+  background-color: #121212;
+  color: red !important;
+}
+
+.dark-mode .card,
+.dark-mode .sweet-card {
+  background-color: #111;
+  color: red !important;
+  border: 1px solid red;
+}
+
+.dark-mode .price {
+  color: red;
+}
+.drink-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.stars {
+  color: gold;
+  font-size: 1rem;
+}
+.drink-card {
+  transition: transform 0.5s, opacity 0.5s;
+  animation: fadeInScale 1s ease;
+}
+.drink-card:hover{
+    transform: translateY(-50px);
+    box-shadow: 0 5px 15px rgba(80, 128, 190, 0.3);
+    filter: brightness(0.5) contrast(); 
+}

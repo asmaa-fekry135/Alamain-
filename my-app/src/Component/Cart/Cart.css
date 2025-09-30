@@ -1,0 +1,162 @@
+/* Cart.css */
+
+/* variables for light & dark */
+.cart-page {
+  --bg: #ffffff;
+  --text: #0b1220;
+  --muted: #444;
+  --card-bg: #ffffff;
+  --accent: #87ceeb; /* sky blue */
+}
+
+.cart-page.dark {
+  --bg: #000000; /* black background on dark mode */
+  --text: #87ceeb; /* sky blue text */
+  --muted: #9ecff2;
+  --card-bg: #071021;
+}
+
+/* base */
+.cart-page {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 300ms ease, color 300ms ease;
+  padding-bottom: 60px;
+}
+
+/* Title row */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Red centered title with crescent icon */
+.page-title {
+  color: #dc3545; /* bootstrap danger red */
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 2rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeInUp 0.7s forwards;
+  animation-delay: 0s; /* title first */
+}
+
+/* crescent icon style */
+.crescent-icon {
+  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* dark toggle button placement */
+.dark-toggle {
+  margin-left: 1rem;
+}
+
+/* Product card grid */
+.product-col {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeInUp 0.6s forwards;
+  /* animationDelay is set inline from JSX (idx seconds) */
+}
+
+/* Card visuals */
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(0,0,0,0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+/* When kept -> subtle highlight */
+.product-card.kept {
+  box-shadow: 0 6px 18px rgba(135,206,235,0.12);
+  border: 1px solid rgba(135,206,235,0.3);
+}
+
+/* Image fits nicely */
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* paragraph clear font */
+.desc {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* icon buttons */
+.card-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  box-shadow: none;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.icon-btn:disabled,
+.icon-btn.disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* removal animation */
+.product-col.removing {
+  animation: removeAnim 0.6s forwards;
+}
+
+@keyframes removeAnim {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-8px);
+  }
+}
+
+/* responsive adjustments */
+@media (max-width: 576px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+}
